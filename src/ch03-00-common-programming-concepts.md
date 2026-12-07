@@ -1,23 +1,21 @@
-# Common Programming Concepts
+# Các khái niệm lập trình cơ bản {#common-programming-concepts}
 
-This chapter covers concepts that appear in almost every programming language
-and how they work in Rust. Many programming languages have much in common at
-their core. None of the concepts presented in this chapter are unique to Rust,
-but we’ll discuss them in the context of Rust and explain the conventions
-around using them.
+Chương này nói về những khái niệm gần như ngôn ngữ nào cũng có, và cách chúng
+hoạt động trong Rust. Phần cốt lõi của các ngôn ngữ lập trình giống nhau khá
+nhiều. Không khái niệm nào trong chương này là của riêng Rust, nhưng mình sẽ
+xem chúng trong bối cảnh Rust và nói luôn các quy ước khi dùng.
 
-Specifically, you’ll learn about variables, basic types, functions, comments,
-and control flow. These foundations will be in every Rust program, and learning
-them early will give you a strong core to start from.
+Cụ thể, bạn sẽ học về biến, các kiểu cơ bản, hàm, comment và luồng điều khiển.
+Chương trình Rust nào cũng có những thứ này, nên nắm sớm thì về sau học gì cũng
+có nền vững.
 
-> #### Keywords
+> #### Từ khoá {#keywords}
 >
-> The Rust language has a set of _keywords_ that are reserved for use by the
-> language only, much as in other languages. Keep in mind that you cannot use
-> these words as names of variables or functions. Most of the keywords have
-> special meanings, and you’ll be using them to do various tasks in your Rust
-> programs; a few have no current functionality associated with them but have
-> been reserved for functionality that might be added to Rust in the future. You
-> can find the list of the keywords in [Appendix A][appendix_a]<!-- ignore -->.
+> Giống các ngôn ngữ khác, Rust có một nhóm từ khoá chỉ ngôn ngữ được dùng.
+> Bạn không được đặt tên biến hay tên hàm trùng với những từ này. Phần lớn từ
+> khoá có ý nghĩa riêng, và bạn sẽ dùng chúng cho đủ việc trong chương trình
+> Rust. Một số từ khoá hiện chưa làm gì cả, chỉ được giữ chỗ cho tính năng có
+> thể thêm vào Rust sau này. Danh sách từ khoá có ở [Phụ lục
+> A][appendix_a]<!-- ignore -->.
 
 [appendix_a]: appendix-01-keywords.md

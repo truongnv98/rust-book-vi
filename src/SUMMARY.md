@@ -9,14 +9,14 @@
   - [Hello, World!](ch01-02-hello-world.md)
   - [Hello, Cargo!](ch01-03-hello-cargo.md)
 
-- [Programming a Guessing Game](ch02-00-guessing-game-tutorial.md)
+- [Lập trình trò chơi đoán số](ch02-00-guessing-game-tutorial.md)
 
-- [Common Programming Concepts](ch03-00-common-programming-concepts.md)
-  - [Variables and Mutability](ch03-01-variables-and-mutability.md)
-  - [Data Types](ch03-02-data-types.md)
-  - [Functions](ch03-03-how-functions-work.md)
-  - [Comments](ch03-04-comments.md)
-  - [Control Flow](ch03-05-control-flow.md)
+- [Các khái niệm lập trình cơ bản](ch03-00-common-programming-concepts.md)
+  - [Biến và mutability](ch03-01-variables-and-mutability.md)
+  - [Kiểu dữ liệu](ch03-02-data-types.md)
+  - [Hàm](ch03-03-how-functions-work.md)
+  - [Comment](ch03-04-comments.md)
+  - [Luồng điều khiển](ch03-05-control-flow.md)
 
 - [Understanding Ownership](ch04-00-understanding-ownership.md)
   - [What is Ownership?](ch04-01-what-is-ownership.md)

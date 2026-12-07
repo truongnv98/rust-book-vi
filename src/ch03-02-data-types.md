@@ -1,352 +1,318 @@
-## Data Types
+## Kiểu dữ liệu {#data-types}
 
-Every value in Rust is of a certain _data type_, which tells Rust what kind of
-data is being specified so that it knows how to work with that data. We’ll look
-at two data type subsets: scalar and compound.
+Mọi giá trị trong Rust đều có một kiểu dữ liệu. Kiểu cho Rust biết đây là dữ
+liệu loại gì để biết cách xử lý. Mình sẽ xem hai nhóm kiểu: kiểu vô hướng
+(scalar type) và kiểu phức hợp (compound type).
 
-Keep in mind that Rust is a _statically typed_ language, which means that it
-must know the types of all variables at compile time. The compiler can usually
-infer what type we want to use based on the value and how we use it. In cases
-when many types are possible, such as when we converted a `String` to a numeric
-type using `parse` in the [“Comparing the Guess to the Secret
-Number”][comparing-the-guess-to-the-secret-number]<!-- ignore --> section in
-Chapter 2, we must add a type annotation, like this:
+Nhớ rằng Rust là ngôn ngữ kiểu tĩnh (statically typed): lúc compile (compile
+time) phải biết kiểu của mọi biến. Thường thì compiler tự đoán được bạn muốn
+kiểu gì dựa vào giá trị và cách bạn dùng nó. Khi có nhiều kiểu cùng hợp lệ, ví
+dụ lúc chuyển `String` sang số bằng `parse` ở phần [“So sánh số đoán với số bí
+mật”][comparing-the-guess-to-the-secret-number]<!-- ignore --> trong Chương 2,
+bạn phải khai báo kiểu (type annotation), tức là ghi rõ kiểu cho biến, như sau:
 
 ```rust
 let guess: u32 = "42".parse().expect("Not a number!");
 ```
 
-If we don’t add the `: u32` type annotation shown in the preceding code, Rust
-will display the following error, which means the compiler needs more
-information from us to know which type we want to use:
+Nếu bỏ phần khai báo kiểu `: u32` ở trên, Rust sẽ báo lỗi dưới đây, nghĩa là
+compiler cần bạn cho thêm thông tin để biết bạn muốn dùng kiểu nào:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/output-only-01-no-type-annotations/output.txt}}
 ```
 
-You’ll see different type annotations for other data types.
+Với các kiểu dữ liệu khác, bạn sẽ thấy cách khai báo kiểu khác nhau.
 
-### Scalar Types
+### Kiểu vô hướng {#scalar-types}
 
-A _scalar_ type represents a single value. Rust has four primary scalar types:
-integers, floating-point numbers, Booleans, and characters. You may recognize
-these from other programming languages. Let’s jump into how they work in Rust.
+Kiểu vô hướng biểu diễn một giá trị đơn lẻ. Rust có bốn kiểu vô hướng chính:
+số nguyên, số thực dấu phẩy động, boolean và ký tự. Chắc bạn đã gặp chúng ở
+các ngôn ngữ khác. Giờ xem chúng chạy thế nào trong Rust.
 
-#### Integer Types
+#### Kiểu số nguyên {#integer-types}
 
-An _integer_ is a number without a fractional component. We used one integer
-type in Chapter 2, the `u32` type. This type declaration indicates that the
-value it’s associated with should be an unsigned integer (signed integer types
-start with `i` instead of `u`) that takes up 32 bits of space. Table 3-1 shows
-the built-in integer types in Rust. We can use any of these variants to declare
-the type of an integer value.
+Số nguyên là số không có phần thập phân. Ở Chương 2 mình đã dùng một kiểu số
+nguyên là `u32`. Kiểu này cho biết giá trị là số nguyên không dấu (kiểu có dấu
+bắt đầu bằng `i` thay vì `u`) và chiếm 32 bit. Bảng 3-1 liệt kê các kiểu số
+nguyên có sẵn trong Rust. Bạn dùng variant nào trong bảng cũng được để khai báo
+kiểu cho một số nguyên.
 
-<span class="caption">Table 3-1: Integer Types in Rust</span>
+<span class="caption">Bảng 3-1: Các kiểu số nguyên trong Rust</span>
 
-| Length  | Signed  | Unsigned |
-| ------- | ------- | -------- |
-| 8-bit   | `i8`    | `u8`     |
-| 16-bit  | `i16`   | `u16`    |
-| 32-bit  | `i32`   | `u32`    |
-| 64-bit  | `i64`   | `u64`    |
-| 128-bit | `i128`  | `u128`   |
-| Architecture-dependent | `isize` | `usize`  |
+| Độ dài  | Có dấu  | Không dấu |
+| ------- | ------- | --------- |
+| 8-bit   | `i8`    | `u8`      |
+| 16-bit  | `i16`   | `u16`     |
+| 32-bit  | `i32`   | `u32`     |
+| 64-bit  | `i64`   | `u64`     |
+| 128-bit | `i128`  | `u128`    |
+| Tuỳ kiến trúc máy | `isize` | `usize` |
 
-Each variant can be either signed or unsigned and has an explicit size.
-_Signed_ and _unsigned_ refer to whether it’s possible for the number to be
-negative—in other words, whether the number needs to have a sign with it
-(signed) or whether it will only ever be positive and can therefore be
-represented without a sign (unsigned). It’s like writing numbers on paper: When
-the sign matters, a number is shown with a plus sign or a minus sign; however,
-when it’s safe to assume the number is positive, it’s shown with no sign.
-Signed numbers are stored using [two’s complement][twos-complement]<!-- ignore
---> representation.
+Mỗi variant có thể có dấu (signed) hoặc không dấu (unsigned), và có kích thước
+cố định. Có dấu hay không dấu là chuyện số đó có thể âm hay không: số cần mang
+dấu đi kèm (có dấu), hay chỉ bao giờ cũng dương nên không cần dấu (không dấu).
+Giống viết số trên giấy: khi dấu quan trọng thì ghi dấu cộng hoặc trừ, còn khi
+chắc chắn số dương thì không ghi dấu. Số có dấu được lưu theo dạng [bù
+hai][twos-complement]<!-- ignore -->.
 
-Each signed variant can store numbers from −(2<sup>n − 1</sup>) to 2<sup>n −
-1</sup> − 1 inclusive, where _n_ is the number of bits that variant uses. So, an
-`i8` can store numbers from −(2<sup>7</sup>) to 2<sup>7</sup> − 1, which equals
-−128 to 127. Unsigned variants can store numbers from 0 to 2<sup>n</sup> − 1,
-so a `u8` can store numbers from 0 to 2<sup>8</sup> − 1, which equals 0 to 255.
+Mỗi variant có dấu lưu được số từ −(2<sup>n − 1</sup>) tới 2<sup>n −
+1</sup> − 1, tính cả hai đầu, với n là số bit của variant đó. Vậy `i8` lưu được
+từ −(2<sup>7</sup>) tới 2<sup>7</sup> − 1, tức là −128 tới 127. Variant không
+dấu lưu được từ 0 tới 2<sup>n</sup> − 1, nên `u8` lưu được từ 0 tới
+2<sup>8</sup> − 1, tức là 0 tới 255.
 
-Additionally, the `isize` and `usize` types depend on the architecture of the
-computer your program is running on: 64 bits if you’re on a 64-bit architecture
-and 32 bits if you’re on a 32-bit architecture.
+Riêng `isize` và `usize` phụ thuộc vào kiến trúc máy đang chạy chương trình:
+64 bit nếu máy 64-bit, 32 bit nếu máy 32-bit.
 
-You can write integer literals in any of the forms shown in Table 3-2. Note
-that number literals that can be multiple numeric types allow a type suffix,
-such as `57u8`, to designate the type. Number literals can also use `_` as a
-visual separator to make the number easier to read, such as `1_000`, which will
-have the same value as if you had specified `1000`.
+Bạn có thể viết số nguyên theo các dạng trong Bảng 3-2. Một số có thể thuộc
+nhiều kiểu thì được thêm hậu tố kiểu, ví dụ `57u8`, để chỉ rõ kiểu. Số cũng có
+thể dùng `_` để ngăn cách cho dễ đọc, ví dụ `1_000` có giá trị y như `1000`.
 
-<span class="caption">Table 3-2: Integer Literals in Rust</span>
+<span class="caption">Bảng 3-2: Cách viết số nguyên trong Rust</span>
 
-| Number literals  | Example       |
-| ---------------- | ------------- |
-| Decimal          | `98_222`      |
-| Hex              | `0xff`        |
-| Octal            | `0o77`        |
-| Binary           | `0b1111_0000` |
-| Byte (`u8` only) | `b'A'`        |
+| Dạng số           | Ví dụ         |
+| ----------------- | ------------- |
+| Thập phân         | `98_222`      |
+| Hex               | `0xff`        |
+| Bát phân          | `0o77`        |
+| Nhị phân          | `0b1111_0000` |
+| Byte (chỉ `u8`)   | `b'A'`        |
 
-So how do you know which type of integer to use? If you’re unsure, Rust’s
-defaults are generally good places to start: Integer types default to `i32`.
-The primary situation in which you’d use `isize` or `usize` is when indexing
-some sort of collection.
+Vậy chọn kiểu số nguyên nào? Nếu chưa chắc, cứ dùng mặc định của Rust: số
+nguyên mặc định là `i32`. Trường hợp chính cần `isize` hay `usize` là khi đánh
+chỉ số cho một collection nào đó.
 
-> ##### Integer Overflow
+> ##### Tràn số nguyên {#integer-overflow}
 >
-> Let’s say you have a variable of type `u8` that can hold values between 0 and
-> 255. If you try to change the variable to a value outside that range, such as
-> 256, _integer overflow_ will occur, which can result in one of two behaviors.
-> When you’re compiling in debug mode, Rust includes checks for integer overflow
-> that cause your program to _panic_ at runtime if this behavior occurs. Rust
-> uses the term _panicking_ when a program exits with an error; we’ll discuss
-> panics in more depth in the [“Unrecoverable Errors with
-> `panic!`”][unrecoverable-errors-with-panic]<!-- ignore --> section in Chapter
-> 9.
+> Giả sử bạn có một biến kiểu `u8`, chứa được giá trị từ 0 tới 255. Nếu bạn gán
+> cho nó giá trị nằm ngoài khoảng này, ví dụ 256, sẽ bị tràn số nguyên
+> (integer overflow), và Rust xử lý theo một trong hai cách. Khi compile ở chế
+> độ debug, Rust thêm code kiểm tra tràn số, làm chương trình panic lúc chạy
+> (runtime) nếu bị tràn. Rust dùng từ panic khi chương trình thoát vì lỗi.
+> Panic sẽ được nói kỹ ở phần [“Lỗi không thể phục hồi với
+> `panic!`”][unrecoverable-errors-with-panic]<!-- ignore --> trong Chương 9.
 >
-> When you’re compiling in release mode with the `--release` flag, Rust does
-> _not_ include checks for integer overflow that cause panics. Instead, if
-> overflow occurs, Rust performs _two’s complement wrapping_. In short, values
-> greater than the maximum value the type can hold “wrap around” to the minimum
-> of the values the type can hold. In the case of a `u8`, the value 256 becomes
-> 0, the value 257 becomes 1, and so on. The program won’t panic, but the
-> variable will have a value that probably isn’t what you were expecting it to
-> have. Relying on integer overflow’s wrapping behavior is considered an error.
+> Khi compile ở chế độ release với cờ `--release`, Rust hoàn toàn không thêm
+> code kiểm tra tràn số gây panic. Thay vào đó, nếu bị tràn, Rust làm wrap theo
+> bù hai (two’s complement wrapping). Nói gọn, giá trị vượt quá mức tối đa của
+> kiểu sẽ “quay vòng” về mức tối thiểu. Với `u8`, 256 thành 0, 257 thành 1, cứ
+> thế. Chương trình không panic, nhưng biến sẽ mang giá trị mà có lẽ bạn không
+> mong đợi. Dựa vào chuyện quay vòng khi tràn số bị coi là lỗi.
 >
-> To explicitly handle the possibility of overflow, you can use these families
-> of methods provided by the standard library for primitive numeric types:
+> Muốn chủ động xử lý khả năng tràn số, bạn có thể dùng các nhóm method thư
+> viện chuẩn cung cấp cho các kiểu số nguyên thuỷ:
 >
-> - Wrap in all compilation modes with the `wrapping_*` methods, such as 
+> - Luôn quay vòng ở mọi chế độ compile với các method `wrapping_*`, ví dụ
 >   `wrapping_add`.
-> - Return the `None` value if there is overflow with the `checked_*` methods.
-> - Return the value and a Boolean indicating whether there was overflow with
->   the `overflowing_*` methods.
-> - Saturate at the value’s minimum or maximum values with the `saturating_*`
->   methods.
+> - Trả về `None` nếu bị tràn với các method `checked_*`.
+> - Trả về giá trị kèm một boolean cho biết có bị tràn không với các method
+>   `overflowing_*`.
+> - Chặn ở mức tối thiểu hoặc tối đa của kiểu với các method `saturating_*`.
 
-#### Floating-Point Types
+#### Kiểu số thực dấu phẩy động {#floating-point-types}
 
-Rust also has two primitive types for _floating-point numbers_, which are
-numbers with decimal points. Rust’s floating-point types are `f32` and `f64`,
-which are 32 bits and 64 bits in size, respectively. The default type is `f64`
-because on modern CPUs, it’s roughly the same speed as `f32` but is capable of
-more precision. All floating-point types are signed.
+Rust còn có hai kiểu nguyên thuỷ cho số thực dấu phẩy động, tức là số có phần
+thập phân. Hai kiểu đó là `f32` và `f64`, lần lượt chiếm 32 bit và 64 bit. Mặc
+định là `f64`, vì trên CPU hiện đại nó chạy nhanh gần bằng `f32` mà lại chính
+xác hơn. Mọi kiểu số thực đều có dấu.
 
-Here’s an example that shows floating-point numbers in action:
+Ví dụ dùng số thực:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-06-floating-point/src/main.rs}}
 ```
 
-Floating-point numbers are represented according to the IEEE-754 standard.
+Số thực được biểu diễn theo chuẩn IEEE-754.
 
-#### Numeric Operations
+#### Các phép toán số học {#numeric-operations}
 
-Rust supports the basic mathematical operations you’d expect for all the number
-types: addition, subtraction, multiplication, division, and remainder. Integer
-division truncates toward zero to the nearest integer. The following code shows
-how you’d use each numeric operation in a `let` statement:
+Rust có đủ các phép toán cơ bản bạn cần cho mọi kiểu số: cộng, trừ, nhân, chia
+và chia lấy dư. Chia số nguyên thì cắt bỏ phần thập phân, làm tròn về phía 0.
+Đoạn code sau dùng từng phép toán trong câu lệnh (statement) `let`:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-07-numeric-operations/src/main.rs}}
 ```
 
-Each expression in these statements uses a mathematical operator and evaluates
-to a single value, which is then bound to a variable. [Appendix
-B][appendix_b]<!-- ignore --> contains a list of all operators that Rust
-provides.
+Mỗi biểu thức (expression) ở đây dùng một toán tử, tính ra một giá trị, rồi gắn
+giá trị đó vào biến. [Phụ lục B][appendix_b]<!-- ignore --> có danh sách mọi
+toán tử trong Rust.
 
-#### The Boolean Type
+#### Kiểu boolean {#the-boolean-type}
 
-As in most other programming languages, a Boolean type in Rust has two possible
-values: `true` and `false`. Booleans are one byte in size. The Boolean type in
-Rust is specified using `bool`. For example:
+Như hầu hết ngôn ngữ khác, kiểu boolean trong Rust có hai giá trị: `true` và
+`false`. Boolean chiếm một byte. Trong Rust, kiểu boolean viết là `bool`. Ví
+dụ:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-08-boolean/src/main.rs}}
 ```
 
-The main way to use Boolean values is through conditionals, such as an `if`
-expression. We’ll cover how `if` expressions work in Rust in the [“Control
-Flow”][control-flow]<!-- ignore --> section.
+Boolean chủ yếu dùng trong điều kiện, ví dụ biểu thức `if`. Cách `if` hoạt động
+trong Rust sẽ nói ở phần [“Luồng điều khiển”][control-flow]<!-- ignore -->.
 
-#### The Character Type
+#### Kiểu ký tự {#the-character-type}
 
-Rust’s `char` type is the language’s most primitive alphabetic type. Here are
-some examples of declaring `char` values:
+`char` là kiểu chữ cái nguyên thuỷ nhất của Rust. Vài ví dụ khai báo giá trị
+`char`:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-09-char/src/main.rs}}
 ```
 
-Note that we specify `char` literals with single quotation marks, as opposed to
-string literals, which use double quotation marks. Rust’s `char` type is 4
-bytes in size and represents a Unicode scalar value, which means it can
-represent a lot more than just ASCII. Accented letters; Chinese, Japanese, and
-Korean characters; emojis; and zero-width spaces are all valid `char` values in
-Rust. Unicode scalar values range from `U+0000` to `U+D7FF` and `U+E000` to
-`U+10FFFF` inclusive. However, a “character” isn’t really a concept in Unicode,
-so your human intuition for what a “character” is may not match up with what a
-`char` is in Rust. We’ll discuss this topic in detail in [“Storing UTF-8
-Encoded Text with Strings”][strings]<!-- ignore --> in Chapter 8.
+Để ý `char` viết trong dấu nháy đơn, còn chuỗi viết trong dấu nháy kép. Kiểu
+`char` của Rust chiếm 4 byte và là một Unicode scalar value, nên biểu diễn được
+nhiều hơn hẳn ASCII. Chữ có dấu (như tiếng Việt), chữ Trung, Nhật, Hàn, emoji,
+ký tự khoảng trắng độ rộng 0 đều là giá trị `char` hợp lệ. Unicode scalar value
+nằm trong khoảng `U+0000` tới `U+D7FF` và `U+E000` tới `U+10FFFF`, tính cả hai
+đầu. Có điều, Unicode không thật sự có khái niệm “ký tự”, nên cái bạn hình dung
+là một ký tự chưa chắc khớp với `char` trong Rust. Chuyện này sẽ nói kỹ ở phần
+[“Lưu chuỗi UTF-8 bằng String”][strings]<!-- ignore --> trong Chương 8.
 
-### Compound Types
+### Kiểu phức hợp {#compound-types}
 
-_Compound types_ can group multiple values into one type. Rust has two
-primitive compound types: tuples and arrays.
+Kiểu phức hợp gom nhiều giá trị vào một kiểu. Rust có hai kiểu phức hợp nguyên
+thuỷ: tuple và mảng (array).
 
-#### The Tuple Type
+#### Kiểu tuple {#the-tuple-type}
 
-A _tuple_ is a general way of grouping together a number of values with a
-variety of types into one compound type. Tuples have a fixed length: Once
-declared, they cannot grow or shrink in size.
+Tuple là cách chung để gom nhiều giá trị, có thể khác kiểu nhau, vào một kiểu
+phức hợp. Tuple có độ dài cố định: khai báo rồi thì không thêm bớt phần tử
+được.
 
-We create a tuple by writing a comma-separated list of values inside
-parentheses. Each position in the tuple has a type, and the types of the
-different values in the tuple don’t have to be the same. We’ve added optional
-type annotations in this example:
+Tạo tuple bằng cách viết danh sách giá trị cách nhau bởi dấu phẩy, đặt trong
+ngoặc tròn. Mỗi vị trí trong tuple có kiểu riêng, các giá trị không cần cùng
+kiểu. Ví dụ dưới có khai báo kiểu, dù không bắt buộc:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-10-tuples/src/main.rs}}
 ```
 
-The variable `tup` binds to the entire tuple because a tuple is considered a
-single compound element. To get the individual values out of a tuple, we can
-use pattern matching to destructure a tuple value, like this:
+Biến `tup` gắn với cả tuple, vì tuple được coi là một phần tử phức hợp duy
+nhất. Muốn lấy từng giá trị ra, bạn có thể dùng pattern để tách tuple, như sau:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-11-destructuring-tuples/src/main.rs}}
 ```
 
-This program first creates a tuple and binds it to the variable `tup`. It then
-uses a pattern with `let` to take `tup` and turn it into three separate
-variables, `x`, `y`, and `z`. This is called _destructuring_ because it breaks
-the single tuple into three parts. Finally, the program prints the value of
-`y`, which is `6.4`.
+Chương trình này tạo một tuple và gắn vào biến `tup`. Sau đó dùng pattern với
+`let` để tách `tup` thành ba biến riêng `x`, `y` và `z`. Cách này gọi là
+destructuring, vì nó phá một tuple thành ba phần. Cuối cùng chương trình in ra
+giá trị của `y` là `6.4`.
 
-We can also access a tuple element directly by using a period (`.`) followed by
-the index of the value we want to access. For example:
+Bạn cũng có thể lấy thẳng một phần tử của tuple bằng dấu chấm (`.`) theo sau là
+chỉ số của phần tử đó. Ví dụ:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-12-tuple-indexing/src/main.rs}}
 ```
 
-This program creates the tuple `x` and then accesses each element of the tuple
-using their respective indices. As with most programming languages, the first
-index in a tuple is 0.
+Chương trình này tạo tuple `x` rồi lấy từng phần tử theo chỉ số. Như hầu hết
+ngôn ngữ, chỉ số đầu tiên của tuple là 0.
 
-The tuple without any values has a special name, _unit_. This value and its
-corresponding type are both written `()` and represent an empty value or an
-empty return type. Expressions implicitly return the unit value if they don’t
-return any other value.
+Tuple không có giá trị nào có tên riêng là unit. Cả giá trị lẫn kiểu của nó đều
+viết là `()`, đại diện cho giá trị rỗng hoặc kiểu trả về rỗng. Biểu thức nào
+không trả về giá trị gì khác thì ngầm trả về unit.
 
-#### The Array Type
+#### Kiểu mảng {#the-array-type}
 
-Another way to have a collection of multiple values is with an _array_. Unlike
-a tuple, every element of an array must have the same type. Unlike arrays in
-some other languages, arrays in Rust have a fixed length.
+Một cách khác để chứa nhiều giá trị là mảng. Khác tuple, mọi phần tử của mảng
+phải cùng kiểu. Và khác mảng ở một số ngôn ngữ, mảng trong Rust có độ dài cố
+định.
 
-We write the values in an array as a comma-separated list inside square
-brackets:
+Viết các giá trị của mảng thành danh sách cách nhau bởi dấu phẩy, đặt trong
+ngoặc vuông:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-13-arrays/src/main.rs}}
 ```
 
-Arrays are useful when you want your data allocated on the stack, the same as
-the other types we have seen so far, rather than the heap (we will discuss the
-stack and the heap more in [Chapter 4][stack-and-heap]<!-- ignore -->) or when
-you want to ensure that you always have a fixed number of elements. An array
-isn’t as flexible as the vector type, though. A vector is a similar collection
-type provided by the standard library that _is_ allowed to grow or shrink in
-size because its contents live on the heap. If you’re unsure whether to use an
-array or a vector, chances are you should use a vector. [Chapter
-8][vectors]<!-- ignore --> discusses vectors in more detail.
+Mảng có ích khi bạn muốn dữ liệu nằm trên stack, giống các kiểu đã gặp từ đầu
+tới giờ, thay vì trên heap (stack và heap sẽ nói kỹ ở [Chương
+4][stack-and-heap]<!-- ignore -->), hoặc khi muốn chắc chắn số phần tử luôn cố
+định. Tuy vậy mảng không linh hoạt bằng vector. Vector là kiểu collection tương
+tự do thư viện chuẩn cung cấp, và khác mảng ở chỗ được phép thêm bớt phần tử,
+vì nội dung nằm trên heap. Nếu phân vân giữa mảng và vector thì khả năng cao
+bạn nên dùng vector. [Chương 8][vectors]<!-- ignore --> nói kỹ hơn về vector.
 
-However, arrays are more useful when you know the number of elements will not
-need to change. For example, if you were using the names of the month in a
-program, you would probably use an array rather than a vector because you know
-it will always contain 12 elements:
+Còn khi biết chắc số phần tử không cần thay đổi thì mảng lại hợp hơn. Ví dụ
+chương trình cần tên các tháng trong năm thì nên dùng mảng thay vì vector, vì
+lúc nào cũng đúng 12 phần tử:
 
 ```rust
 let months = ["January", "February", "March", "April", "May", "June", "July",
               "August", "September", "October", "November", "December"];
 ```
 
-You write an array’s type using square brackets with the type of each element,
-a semicolon, and then the number of elements in the array, like so:
+Kiểu của mảng viết trong ngoặc vuông: kiểu của mỗi phần tử, dấu chấm phẩy, rồi
+số phần tử, như sau:
 
 ```rust
 let a: [i32; 5] = [1, 2, 3, 4, 5];
 ```
 
-Here, `i32` is the type of each element. After the semicolon, the number `5`
-indicates the array contains five elements.
+Ở đây `i32` là kiểu của mỗi phần tử. Số `5` sau dấu chấm phẩy cho biết mảng có
+năm phần tử.
 
-You can also initialize an array to contain the same value for each element by
-specifying the initial value, followed by a semicolon, and then the length of
-the array in square brackets, as shown here:
+Bạn cũng có thể tạo mảng mà mọi phần tử cùng một giá trị, bằng cách ghi giá trị
+ban đầu, dấu chấm phẩy, rồi độ dài mảng, tất cả trong ngoặc vuông:
 
 ```rust
 let a = [3; 5];
 ```
 
-The array named `a` will contain `5` elements that will all be set to the value
-`3` initially. This is the same as writing `let a = [3, 3, 3, 3, 3];` but in a
-more concise way.
+Mảng `a` sẽ có `5` phần tử, ban đầu đều bằng `3`. Viết vậy tương đương
+`let a = [3, 3, 3, 3, 3];` nhưng gọn hơn.
 
 <!-- Old headings. Do not remove or links may break. -->
 <a id="accessing-array-elements"></a>
 
-#### Array Element Access
+#### Truy cập phần tử mảng {#array-element-access}
 
-An array is a single chunk of memory of a known, fixed size that can be
-allocated on the stack. You can access elements of an array using indexing,
-like this:
+Mảng là một vùng nhớ liền, kích thước biết trước và cố định, có thể cấp phát
+trên stack. Bạn lấy phần tử của mảng bằng chỉ số, như sau:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-14-array-indexing/src/main.rs}}
 ```
 
-In this example, the variable named `first` will get the value `1` because that
-is the value at index `[0]` in the array. The variable named `second` will get
-the value `2` from index `[1]` in the array.
+Trong ví dụ này, biến `first` nhận giá trị `1` vì đó là giá trị ở chỉ số `[0]`
+của mảng. Biến `second` nhận giá trị `2` ở chỉ số `[1]`.
 
-#### Invalid Array Element Access
+#### Truy cập phần tử mảng không hợp lệ {#invalid-array-element-access}
 
-Let’s see what happens if you try to access an element of an array that is past
-the end of the array. Say you run this code, similar to the guessing game in
-Chapter 2, to get an array index from the user:
+Thử xem chuyện gì xảy ra nếu lấy phần tử vượt quá cuối mảng. Giả sử bạn chạy
+đoạn code dưới đây, giống trò chơi đoán số ở Chương 2, để lấy chỉ số mảng từ
+người dùng:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust,ignore,panics
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-15-invalid-array-access/src/main.rs}}
 ```
 
-This code compiles successfully. If you run this code using `cargo run` and
-enter `0`, `1`, `2`, `3`, or `4`, the program will print out the corresponding
-value at that index in the array. If you instead enter a number past the end of
-the array, such as `10`, you’ll see output like this:
+Code này compile bình thường. Chạy bằng `cargo run` rồi nhập `0`, `1`, `2`,
+`3` hoặc `4`, chương trình sẽ in ra giá trị ở chỉ số tương ứng. Còn nếu nhập
+số vượt quá cuối mảng, ví dụ `10`, bạn sẽ thấy kết quả như sau:
 
 <!-- manual-regeneration
 cd listings/ch03-common-programming-concepts/no-listing-15-invalid-array-access
@@ -360,21 +326,19 @@ index out of bounds: the len is 5 but the index is 10
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
 
-The program resulted in a runtime error at the point of using an invalid
-value in the indexing operation. The program exited with an error message and
-didn’t execute the final `println!` statement. When you attempt to access an
-element using indexing, Rust will check that the index you’ve specified is less
-than the array length. If the index is greater than or equal to the length,
-Rust will panic. This check has to happen at runtime, especially in this case,
-because the compiler can’t possibly know what value a user will enter when they
-run the code later.
+Chương trình gặp lỗi lúc chạy, ngay tại chỗ dùng giá trị không hợp lệ làm chỉ
+số. Nó thoát kèm thông báo lỗi và không chạy tới câu lệnh `println!` cuối cùng.
+Mỗi khi bạn lấy phần tử bằng chỉ số, Rust kiểm tra chỉ số đó có nhỏ hơn độ dài
+mảng không. Nếu lớn hơn hoặc bằng độ dài, Rust sẽ panic. Bước kiểm tra này buộc
+phải làm lúc chạy, nhất là trong trường hợp này, vì compiler không thể biết
+trước người dùng sẽ nhập gì khi chạy chương trình.
 
-This is an example of Rust’s memory safety principles in action. In many
-low-level languages, this kind of check is not done, and when you provide an
-incorrect index, invalid memory can be accessed. Rust protects you against this
-kind of error by immediately exiting instead of allowing the memory access and
-continuing. Chapter 9 discusses more of Rust’s error handling and how you can
-write readable, safe code that neither panics nor allows invalid memory access.
+Đây là ví dụ về các nguyên tắc an toàn bộ nhớ của Rust. Nhiều ngôn ngữ cấp thấp
+không kiểm tra chuyện này, và khi bạn đưa chỉ số sai, chương trình có thể đọc
+vào vùng nhớ không hợp lệ. Rust chặn loại lỗi này bằng cách thoát ngay, không
+cho truy cập vùng nhớ rồi chạy tiếp. Chương 9 nói thêm về cách Rust xử lý lỗi,
+và cách viết code dễ đọc, an toàn, không panic mà cũng không truy cập vùng nhớ
+không hợp lệ.
 
 [comparing-the-guess-to-the-secret-number]: ch02-00-guessing-game-tutorial.html#comparing-the-guess-to-the-secret-number
 [twos-complement]: https://en.wikipedia.org/wiki/Two%27s_complement

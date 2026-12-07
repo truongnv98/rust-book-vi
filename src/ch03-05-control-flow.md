@@ -1,127 +1,113 @@
-## Control Flow
+## Luồng điều khiển {#control-flow}
 
-The ability to run some code depending on whether a condition is `true` and the
-ability to run some code repeatedly while a condition is `true` are basic
-building blocks in most programming languages. The most common constructs that
-let you control the flow of execution of Rust code are `if` expressions and
-loops.
+Chạy một đoạn code tuỳ theo điều kiện có `true` hay không, và chạy lặp lại một
+đoạn code chừng nào điều kiện còn `true`, là những viên gạch cơ bản của hầu hết
+ngôn ngữ lập trình. Trong Rust, hai công cụ hay dùng nhất để điều khiển luồng
+chạy của code là biểu thức (expression) `if` và vòng lặp.
 
-### `if` Expressions
+### Biểu thức `if` {#if-expressions}
 
-An `if` expression allows you to branch your code depending on conditions. You
-provide a condition and then state, “If this condition is met, run this block
-of code. If the condition is not met, do not run this block of code.”
+Biểu thức `if` cho code rẽ nhánh theo điều kiện. Bạn đưa ra một điều kiện rồi
+nói: “Nếu điều kiện này đúng thì chạy đoạn code này. Không đúng thì đừng chạy.”
 
-Create a new project called _branches_ in your _projects_ directory to explore
-the `if` expression. In the _src/main.rs_ file, input the following:
+Tạo dự án mới tên branches trong thư mục projects để thử biểu thức `if`. Gõ
+vào file src/main.rs:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-26-if-true/src/main.rs}}
 ```
 
-All `if` expressions start with the keyword `if`, followed by a condition. In
-this case, the condition checks whether or not the variable `number` has a
-value less than 5. We place the block of code to execute if the condition is
-`true` immediately after the condition inside curly brackets. Blocks of code
-associated with the conditions in `if` expressions are sometimes called _arms_,
-just like the arms in `match` expressions that we discussed in the [“Comparing
-the Guess to the Secret Number”][comparing-the-guess-to-the-secret-number]<!--
-ignore --> section of Chapter 2.
+Biểu thức `if` nào cũng bắt đầu bằng từ khoá `if`, theo sau là điều kiện. Ở
+đây, điều kiện kiểm tra biến `number` có nhỏ hơn 5 không. Đoạn code cần chạy
+khi điều kiện `true` đặt ngay sau điều kiện, trong cặp ngoặc nhọn. Các đoạn code
+gắn với điều kiện trong `if` đôi khi cũng được gọi là arm, giống arm của
+`match` đã gặp ở phần [“So sánh số đoán với số bí
+mật”][comparing-the-guess-to-the-secret-number]<!-- ignore --> trong Chương 2.
 
-Optionally, we can also include an `else` expression, which we chose to do
-here, to give the program an alternative block of code to execute should the
-condition evaluate to `false`. If you don’t provide an `else` expression and
-the condition is `false`, the program will just skip the `if` block and move on
-to the next bit of code.
+Bạn có thể thêm biểu thức `else` (ở đây mình có thêm) để chương trình có đoạn
+code khác chạy khi điều kiện là `false`. Nếu không có `else` mà điều kiện
+`false`, chương trình sẽ bỏ qua block `if` và chạy tiếp phần code phía sau.
 
-Try running this code; you should see the following output:
+Chạy thử, bạn sẽ thấy:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/no-listing-26-if-true/output.txt}}
 ```
 
-Let’s try changing the value of `number` to a value that makes the condition
-`false` to see what happens:
+Giờ đổi giá trị `number` để điều kiện thành `false` xem sao:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-27-if-false/src/main.rs:here}}
 ```
 
-Run the program again, and look at the output:
+Chạy lại và xem kết quả:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/no-listing-27-if-false/output.txt}}
 ```
 
-It’s also worth noting that the condition in this code _must_ be a `bool`. If
-the condition isn’t a `bool`, we’ll get an error. For example, try running the
-following code:
+Cũng cần biết: điều kiện trong code này bắt buộc phải là `bool`. Không phải
+`bool` thì sẽ bị lỗi. Thử chạy đoạn code sau:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-28-if-condition-must-be-bool/src/main.rs}}
 ```
 
-The `if` condition evaluates to a value of `3` this time, and Rust throws an
-error:
+Lần này điều kiện của `if` tính ra `3`, và Rust báo lỗi:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/no-listing-28-if-condition-must-be-bool/output.txt}}
 ```
 
-The error indicates that Rust expected a `bool` but got an integer. Unlike
-languages such as Ruby and JavaScript, Rust will not automatically try to
-convert non-Boolean types to a Boolean. You must be explicit and always provide
-`if` with a Boolean as its condition. If we want the `if` code block to run
-only when a number is not equal to `0`, for example, we can change the `if`
-expression to the following:
+Lỗi cho biết Rust cần `bool` nhưng lại nhận một số nguyên. Khác Ruby hay
+JavaScript, Rust không tự chuyển kiểu khác sang boolean. Bạn phải viết rõ ràng
+và luôn đưa cho `if` một điều kiện kiểu boolean. Ví dụ muốn block `if` chỉ chạy
+khi số khác `0`, bạn sửa biểu thức `if` thành:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-29-if-not-equal-0/src/main.rs}}
 ```
 
-Running this code will print `number was something other than zero`.
+Chạy code này sẽ in ra `number was something other than zero`.
 
-#### Handling Multiple Conditions with `else if`
+#### Xử lý nhiều điều kiện với `else if` {#handling-multiple-conditions-with-else-if}
 
-You can use multiple conditions by combining `if` and `else` in an `else if`
-expression. For example:
+Muốn có nhiều điều kiện, bạn kết hợp `if` và `else` thành `else if`. Ví dụ:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-30-else-if/src/main.rs}}
 ```
 
-This program has four possible paths it can take. After running it, you should
-see the following output:
+Chương trình này có bốn nhánh có thể đi. Chạy thử, bạn sẽ thấy:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/no-listing-30-else-if/output.txt}}
 ```
 
-When this program executes, it checks each `if` expression in turn and executes
-the first body for which the condition evaluates to `true`. Note that even
-though 6 is divisible by 2, we don’t see the output `number is divisible by 2`,
-nor do we see the `number is not divisible by 4, 3, or 2` text from the `else`
-block. That’s because Rust only executes the block for the first `true`
-condition, and once it finds one, it doesn’t even check the rest.
+Khi chạy, chương trình kiểm tra lần lượt từng biểu thức `if` và chạy thân của
+điều kiện đầu tiên là `true`. Để ý dù 6 chia hết cho 2, bạn không thấy dòng
+`number is divisible by 2`, cũng không thấy dòng `number is not divisible by 4,
+3, or 2` của block `else`. Lý do là Rust chỉ chạy block của điều kiện `true`
+đầu tiên, tìm được rồi thì không kiểm tra các điều kiện còn lại nữa.
 
-Using too many `else if` expressions can clutter your code, so if you have more
-than one, you might want to refactor your code. Chapter 6 describes a powerful
-Rust branching construct called `match` for these cases.
+Dùng quá nhiều `else if` làm code rối, nên có từ hai cái trở lên thì nên tính
+chuyện refactor. Chương 6 sẽ giới thiệu `match`, một cách rẽ nhánh rất mạnh của
+Rust dành cho những trường hợp này.
 
-#### Using `if` in a `let` Statement
+#### Dùng `if` trong câu lệnh `let` {#using-if-in-a-let-statement}
 
-Because `if` is an expression, we can use it on the right side of a `let`
-statement to assign the outcome to a variable, as in Listing 3-2.
+Vì `if` là biểu thức, bạn có thể đặt nó ở vế phải của câu lệnh (statement) `let` để gán kết
+quả cho biến, như Listing 3-2.
 
-<Listing number="3-2" file-name="src/main.rs" caption="Assigning the result of an `if` expression to a variable">
+<Listing number="3-2" file-name="src/main.rs" caption="Gán kết quả của biểu thức `if` cho biến">
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/listing-03-02/src/main.rs}}
@@ -129,71 +115,63 @@ statement to assign the outcome to a variable, as in Listing 3-2.
 
 </Listing>
 
-The `number` variable will be bound to a value based on the outcome of the `if`
-expression. Run this code to see what happens:
+Biến `number` sẽ nhận giá trị tuỳ theo kết quả của biểu thức `if`. Chạy thử xem:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/listing-03-02/output.txt}}
 ```
 
-Remember that blocks of code evaluate to the last expression in them, and
-numbers by themselves are also expressions. In this case, the value of the
-whole `if` expression depends on which block of code executes. This means the
-values that have the potential to be results from each arm of the `if` must be
-the same type; in Listing 3-2, the results of both the `if` arm and the `else`
-arm were `i32` integers. If the types are mismatched, as in the following
-example, we’ll get an error:
+Nhớ rằng block code tính ra giá trị của biểu thức cuối cùng bên trong nó, và
+bản thân một con số cũng là biểu thức. Ở đây, giá trị của cả biểu thức `if` phụ
+thuộc vào block nào được chạy. Nghĩa là các giá trị mà mỗi arm của `if` có thể
+trả về phải cùng kiểu. Ở Listing 3-2, arm `if` và arm `else` đều trả về số
+nguyên `i32`. Nếu khác kiểu như ví dụ sau thì sẽ bị lỗi:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-31-arms-must-return-same-type/src/main.rs}}
 ```
 
-When we try to compile this code, we’ll get an error. The `if` and `else` arms
-have value types that are incompatible, and Rust indicates exactly where to
-find the problem in the program:
+Compile đoạn code này sẽ bị lỗi. Arm `if` và arm `else` trả về hai kiểu không
+khớp nhau, và Rust chỉ rõ chỗ có vấn đề trong chương trình:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/no-listing-31-arms-must-return-same-type/output.txt}}
 ```
 
-The expression in the `if` block evaluates to an integer, and the expression in
-the `else` block evaluates to a string. This won’t work, because variables must
-have a single type, and Rust needs to know definitively at compile time what
-type the `number` variable is. Knowing the type of `number` lets the compiler
-verify the type is valid everywhere we use `number`. Rust wouldn’t be able to
-do that if the type of `number` was only determined at runtime; the compiler
-would be more complex and would make fewer guarantees about the code if it had
-to keep track of multiple hypothetical types for any variable.
+Biểu thức trong block `if` tính ra số nguyên, còn biểu thức trong block `else`
+tính ra chuỗi. Không được như vậy, vì mỗi biến chỉ có một kiểu, và Rust cần
+biết chắc chắn ngay lúc compile (compile time) biến `number` có kiểu gì. Biết kiểu của
+`number`, compiler mới kiểm tra được kiểu đó hợp lệ ở mọi chỗ dùng `number`.
+Nếu kiểu của `number` chỉ xác định được lúc chạy (runtime) thì Rust không làm vậy được.
+Compiler sẽ phức tạp hơn và đảm bảo được ít điều hơn về code nếu phải theo dõi
+nhiều kiểu giả định cho mỗi biến.
 
-### Repetition with Loops
+### Lặp lại với vòng lặp {#repetition-with-loops}
 
-It’s often useful to execute a block of code more than once. For this task,
-Rust provides several _loops_, which will run through the code inside the loop
-body to the end and then start immediately back at the beginning. To experiment
-with loops, let’s make a new project called _loops_.
+Chạy một đoạn code nhiều lần là chuyện rất hay gặp. Rust có vài loại vòng
+lặp cho việc này: chạy hết thân vòng lặp rồi quay lại từ đầu ngay. Để thử, tạo
+dự án mới tên loops.
 
-Rust has three kinds of loops: `loop`, `while`, and `for`. Let’s try each one.
+Rust có ba loại vòng lặp: `loop`, `while` và `for`. Mình thử từng loại.
 
-#### Repeating Code with `loop`
+#### Lặp code với `loop` {#repeating-code-with-loop}
 
-The `loop` keyword tells Rust to execute a block of code over and over again
-either forever or until you explicitly tell it to stop.
+Từ khoá `loop` bảo Rust chạy đi chạy lại một đoạn code, mãi mãi hoặc tới khi
+bạn chủ động bảo dừng.
 
-As an example, change the _src/main.rs_ file in your _loops_ directory to look
-like this:
+Ví dụ, sửa file src/main.rs trong thư mục loops thành:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-32-loop/src/main.rs}}
 ```
 
-When we run this program, we’ll see `again!` printed over and over continuously
-until we stop the program manually. Most terminals support the keyboard shortcut
-<kbd>ctrl</kbd>-<kbd>C</kbd> to interrupt a program that is stuck in a continual
-loop. Give it a try:
+Chạy chương trình, bạn sẽ thấy `again!` in ra liên tục cho tới khi tự tay dừng
+chương trình. Hầu hết terminal hỗ trợ phím tắt <kbd>ctrl</kbd>-<kbd>C</kbd> để
+ngắt chương trình đang kẹt trong vòng lặp vô tận. Thử xem:
 
 <!-- manual-regeneration
 cd listings/ch03-common-programming-concepts/no-listing-32-loop
@@ -213,65 +191,59 @@ again!
 ^Cagain!
 ```
 
-The symbol `^C` represents where you pressed <kbd>ctrl</kbd>-<kbd>C</kbd>.
+Ký hiệu `^C` là chỗ bạn bấm <kbd>ctrl</kbd>-<kbd>C</kbd>.
 
-You may or may not see the word `again!` printed after the `^C`, depending on
-where the code was in the loop when it received the interrupt signal.
+Sau `^C` có thể có hoặc không có thêm chữ `again!`, tuỳ lúc nhận tín hiệu ngắt
+thì code đang chạy tới đâu trong vòng lặp.
 
-Fortunately, Rust also provides a way to break out of a loop using code. You
-can place the `break` keyword within the loop to tell the program when to stop
-executing the loop. Recall that we did this in the guessing game in the
-[“Quitting After a Correct Guess”][quitting-after-a-correct-guess]<!-- ignore
---> section of Chapter 2 to exit the program when the user won the game by
-guessing the correct number.
+May là Rust cũng cho bạn thoát vòng lặp bằng code. Đặt từ khoá `break` trong
+vòng lặp để báo chương trình khi nào thì dừng. Nhớ lại ở phần [“Thoát khi đoán
+trúng”][quitting-after-a-correct-guess]<!-- ignore --> trong Chương 2, mình đã
+làm vậy để thoát chương trình khi người chơi đoán đúng số.
 
-We also used `continue` in the guessing game, which in a loop tells the program
-to skip over any remaining code in this iteration of the loop and go to the
-next iteration.
+Trò chơi đoán số cũng dùng `continue`. Trong vòng lặp, `continue` bảo chương
+trình bỏ qua phần code còn lại của lượt lặp hiện tại và sang lượt tiếp theo.
 
-#### Returning Values from Loops
+#### Trả giá trị ra khỏi vòng lặp {#returning-values-from-loops}
 
-One of the uses of a `loop` is to retry an operation you know might fail, such
-as checking whether a thread has completed its job. You might also need to pass
-the result of that operation out of the loop to the rest of your code. To do
-this, you can add the value you want returned after the `break` expression you
-use to stop the loop; that value will be returned out of the loop so that you
-can use it, as shown here:
+Một cách dùng `loop` là thử lại một thao tác có thể thất bại, ví dụ kiểm tra
+một thread đã chạy xong chưa. Có khi bạn còn cần đưa kết quả của thao tác đó ra
+ngoài vòng lặp cho phần code còn lại dùng. Muốn vậy, ghi giá trị cần trả về
+ngay sau biểu thức `break` dùng để dừng vòng lặp. Giá trị đó sẽ được trả ra
+ngoài vòng lặp để bạn dùng, như sau:
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-33-return-value-from-loop/src/main.rs}}
 ```
 
-Before the loop, we declare a variable named `counter` and initialize it to
-`0`. Then, we declare a variable named `result` to hold the value returned from
-the loop. On every iteration of the loop, we add `1` to the `counter` variable,
-and then check whether the `counter` is equal to `10`. When it is, we use the
-`break` keyword with the value `counter * 2`. After the loop, we use a
-semicolon to end the statement that assigns the value to `result`. Finally, we
-print the value in `result`, which in this case is `20`.
+Trước vòng lặp, mình khai báo biến `counter` và khởi tạo bằng `0`. Sau đó khai
+báo biến `result` để chứa giá trị vòng lặp trả về. Mỗi lượt lặp, mình cộng `1`
+vào `counter` rồi kiểm tra `counter` đã bằng `10` chưa. Bằng rồi thì dùng
+`break` kèm giá trị `counter * 2`. Sau vòng lặp có dấu chấm phẩy để kết thúc
+câu lệnh gán giá trị cho `result`. Cuối cùng in ra giá trị của `result`, ở đây
+là `20`.
 
-You can also `return` from inside a loop. While `break` only exits the current
-loop, `return` always exits the current function.
+Bạn cũng có thể `return` từ bên trong vòng lặp. `break` chỉ thoát vòng lặp hiện
+tại, còn `return` luôn thoát khỏi hàm hiện tại.
 
 <!-- Old headings. Do not remove or links may break. -->
 <a id="loop-labels-to-disambiguate-between-multiple-loops"></a>
 
-#### Disambiguating with Loop Labels
+#### Phân biệt các vòng lặp bằng nhãn {#disambiguating-with-loop-labels}
 
-If you have loops within loops, `break` and `continue` apply to the innermost
-loop at that point. You can optionally specify a _loop label_ on a loop that
-you can then use with `break` or `continue` to specify that those keywords
-apply to the labeled loop instead of the innermost loop. Loop labels must begin
-with a single quote. Here’s an example with two nested loops:
+Khi có vòng lặp lồng nhau, `break` và `continue` tác dụng lên vòng lặp trong
+cùng tại chỗ đó. Bạn có thể gắn nhãn (label) cho một vòng lặp, rồi dùng nhãn đó với
+`break` hoặc `continue` để chỉ định chúng tác dụng lên vòng lặp có nhãn chứ
+không phải vòng trong cùng. Nhãn của vòng lặp phải bắt đầu bằng một dấu nháy
+đơn. Ví dụ với hai vòng lặp lồng nhau:
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-32-5-loop-labels/src/main.rs}}
 ```
 
-The outer loop has the label `'counting_up`, and it will count up from 0 to 2.
-The inner loop without a label counts down from 10 to 9. The first `break` that
-doesn’t specify a label will exit the inner loop only. The `break
-'counting_up;` statement will exit the outer loop. This code prints:
+Vòng ngoài có nhãn `'counting_up`, đếm từ 0 tới 2. Vòng trong không có nhãn,
+đếm ngược từ 10 xuống 9. `break` đầu tiên không ghi nhãn nên chỉ thoát vòng
+trong. Câu lệnh `break 'counting_up;` thì thoát vòng ngoài. Code này in ra:
 
 ```console
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-32-5-loop-labels/output.txt}}
@@ -280,18 +252,17 @@ doesn’t specify a label will exit the inner loop only. The `break
 <!-- Old headings. Do not remove or links may break. -->
 <a id="conditional-loops-with-while"></a>
 
-#### Streamlining Conditional Loops with while
+#### Viết gọn vòng lặp có điều kiện với while {#streamlining-conditional-loops-with-while}
 
-A program will often need to evaluate a condition within a loop. While the
-condition is `true`, the loop runs. When the condition ceases to be `true`, the
-program calls `break`, stopping the loop. It’s possible to implement behavior
-like this using a combination of `loop`, `if`, `else`, and `break`; you could
-try that now in a program, if you’d like. However, this pattern is so common
-that Rust has a built-in language construct for it, called a `while` loop. In
-Listing 3-3, we use `while` to loop the program three times, counting down each
-time, and then, after the loop, to print a message and exit.
+Chương trình thường cần kiểm tra một điều kiện bên trong vòng lặp. Điều kiện
+còn `true` thì vòng lặp còn chạy. Điều kiện hết `true` thì chương trình gọi
+`break` để dừng. Bạn có thể làm vậy bằng cách kết hợp `loop`, `if`, `else` và
+`break`, thích thì thử viết luôn. Nhưng cách này phổ biến tới mức Rust có sẵn
+một cấu trúc riêng cho nó, gọi là vòng lặp `while`. Ở Listing 3-3, mình dùng
+`while` để lặp ba lần, mỗi lần đếm ngược một số, rồi sau vòng lặp in ra một
+thông báo và thoát.
 
-<Listing number="3-3" file-name="src/main.rs" caption="Using a `while` loop to run code while a condition evaluates to `true`">
+<Listing number="3-3" file-name="src/main.rs" caption="Dùng vòng lặp `while` để chạy code chừng nào điều kiện còn `true`">
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/listing-03-03/src/main.rs}}
@@ -299,17 +270,16 @@ time, and then, after the loop, to print a message and exit.
 
 </Listing>
 
-This construct eliminates a lot of nesting that would be necessary if you used
-`loop`, `if`, `else`, and `break`, and it’s clearer. While a condition
-evaluates to `true`, the code runs; otherwise, it exits the loop.
+Cách này bỏ được khá nhiều tầng lồng nhau so với dùng `loop`, `if`, `else` và
+`break`, mà lại rõ ràng hơn. Điều kiện còn `true` thì code chạy, không thì
+thoát vòng lặp.
 
-#### Looping Through a Collection with `for`
+#### Duyệt collection với `for` {#looping-through-a-collection-with-for}
 
-You can choose to use the `while` construct to loop over the elements of a
-collection, such as an array. For example, the loop in Listing 3-4 prints each
-element in the array `a`.
+Bạn có thể dùng `while` để duyệt qua các phần tử của một collection, ví dụ một
+mảng (array). Chẳng hạn vòng lặp ở Listing 3-4 in ra từng phần tử của mảng `a`.
 
-<Listing number="3-4" file-name="src/main.rs" caption="Looping through each element of a collection using a `while` loop">
+<Listing number="3-4" file-name="src/main.rs" caption="Duyệt qua từng phần tử của collection bằng vòng lặp `while`">
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/listing-03-04/src/main.rs}}
@@ -317,30 +287,26 @@ element in the array `a`.
 
 </Listing>
 
-Here, the code counts up through the elements in the array. It starts at index
-`0` and then loops until it reaches the final index in the array (that is,
-when `index < 5` is no longer `true`). Running this code will print every
-element in the array:
+Ở đây code đếm tăng dần qua các phần tử của mảng. Bắt đầu từ chỉ số `0`, lặp
+cho tới chỉ số cuối cùng (tức là tới khi `index < 5` không còn `true`). Chạy
+code này sẽ in ra mọi phần tử của mảng:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/listing-03-04/output.txt}}
 ```
 
-All five array values appear in the terminal, as expected. Even though `index`
-will reach a value of `5` at some point, the loop stops executing before trying
-to fetch a sixth value from the array.
+Cả năm giá trị đều hiện ra trên terminal, đúng như mong đợi. Dù `index` có lúc
+đạt tới `5`, vòng lặp đã dừng trước khi cố lấy giá trị thứ sáu.
 
-However, this approach is error-prone; we could cause the program to panic if
-the index value or test condition is incorrect. For example, if you changed the
-definition of the `a` array to have four elements but forgot to update the
-condition to `while index < 4`, the code would panic. It’s also slow, because
-the compiler adds runtime code to perform the conditional check of whether the
-index is within the bounds of the array on every iteration through the loop.
+Nhưng cách này dễ sai: chỉ cần chỉ số hoặc điều kiện kiểm tra sai là chương
+trình có thể panic. Ví dụ bạn sửa mảng `a` còn bốn phần tử mà quên sửa điều
+kiện thành `while index < 4` thì code sẽ panic. Nó cũng chậm, vì compiler phải
+thêm code kiểm tra chỉ số có nằm trong mảng không ở mỗi lượt lặp.
 
-As a more concise alternative, you can use a `for` loop and execute some code
-for each item in a collection. A `for` loop looks like the code in Listing 3-5.
+Gọn hơn, bạn có thể dùng vòng lặp `for` để chạy code cho từng phần tử trong
+collection. Vòng lặp `for` trông như Listing 3-5.
 
-<Listing number="3-5" file-name="src/main.rs" caption="Looping through each element of a collection using a `for` loop">
+<Listing number="3-5" file-name="src/main.rs" caption="Duyệt qua từng phần tử của collection bằng vòng lặp `for`">
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/listing-03-05/src/main.rs}}
@@ -348,50 +314,44 @@ for each item in a collection. A `for` loop looks like the code in Listing 3-5.
 
 </Listing>
 
-When we run this code, we’ll see the same output as in Listing 3-4. More
-importantly, we’ve now increased the safety of the code and eliminated the
-chance of bugs that might result from going beyond the end of the array or not
-going far enough and missing some items. Machine code generated from `for`
-loops can be more efficient as well because the index doesn’t need to be
-compared to the length of the array at every iteration.
+Chạy code này sẽ ra kết quả giống Listing 3-4. Quan trọng hơn, code giờ an toàn
+hơn, hết hẳn nguy cơ bug do chạy quá cuối mảng hoặc chạy chưa tới cuối mà bỏ
+sót phần tử. Mã máy sinh ra từ vòng lặp `for` cũng có thể hiệu quả hơn, vì
+không phải so sánh chỉ số với độ dài mảng ở mỗi lượt lặp.
 
-Using the `for` loop, you wouldn’t need to remember to change any other code if
-you changed the number of values in the array, as you would with the method
-used in Listing 3-4.
+Dùng `for`, bạn đổi số phần tử của mảng mà không cần nhớ sửa chỗ nào khác,
+không như cách làm ở Listing 3-4.
 
-The safety and conciseness of `for` loops make them the most commonly used loop
-construct in Rust. Even in situations in which you want to run some code a
-certain number of times, as in the countdown example that used a `while` loop
-in Listing 3-3, most Rustaceans would use a `for` loop. The way to do that
-would be to use a `Range`, provided by the standard library, which generates
-all numbers in sequence starting from one number and ending before another
-number.
+An toàn và gọn gàng nên `for` là loại vòng lặp được dùng nhiều nhất trong Rust.
+Kể cả khi muốn chạy code một số lần nhất định, như ví dụ đếm ngược dùng `while`
+ở Listing 3-3, phần lớn dân Rust vẫn dùng `for`. Cách làm là dùng `Range` của
+thư viện chuẩn, sinh ra lần lượt các số bắt đầu từ một số và dừng trước một số
+khác.
 
-Here’s what the countdown would look like using a `for` loop and another method
-we’ve not yet talked about, `rev`, to reverse the range:
+Đây là bản đếm ngược dùng vòng lặp `for` và một method chưa nói tới là `rev`,
+để đảo ngược range:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-34-for-range/src/main.rs}}
 ```
 
-This code is a bit nicer, isn’t it?
+Trông gọn hơn hẳn, đúng không?
 
-## Summary
+## Tóm tắt {#summary}
 
-You made it! This was a sizable chapter: You learned about variables, scalar
-and compound data types, functions, comments, `if` expressions, and loops! To
-practice with the concepts discussed in this chapter, try building programs to
-do the following:
+Xong rồi! Chương này khá dài: bạn đã học về biến, kiểu vô hướng và kiểu
+phức hợp, hàm, comment, biểu thức `if` và vòng lặp! Để luyện tập các khái niệm
+trong chương, thử viết chương trình làm những việc sau:
 
-- Convert temperatures between Fahrenheit and Celsius.
-- Generate the *n*th Fibonacci number.
-- Print the lyrics to the Christmas carol “The Twelve Days of Christmas,”
-  taking advantage of the repetition in the song.
+- Đổi nhiệt độ qua lại giữa độ F và độ C.
+- Tính số Fibonacci thứ n.
+- In lời bài hát Giáng sinh “The Twelve Days of Christmas”, tận dụng các đoạn
+  lặp lại trong bài.
 
-When you’re ready to move on, we’ll talk about a concept in Rust that _doesn’t_
-commonly exist in other programming languages: ownership.
+Sẵn sàng rồi thì mình sang một khái niệm mà ngôn ngữ khác hiếm khi có, còn Rust
+thì có: ownership.
 
 [comparing-the-guess-to-the-secret-number]: ch02-00-guessing-game-tutorial.html#comparing-the-guess-to-the-secret-number
 [quitting-after-a-correct-guess]: ch02-00-guessing-game-tutorial.html#quitting-after-a-correct-guess
